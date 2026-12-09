@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: SquidX Bricksdrop bar
- * Version: 1.0.0
+ * Version: 1.0.1
  * Update URI: https://github.com/ashfad0273/sqx-bricksdrop-bar
  * Description: A floating button stack on our template demo sites ("Get this template", "Unlock all templates", "Hire us", "Built with Bricks"), like the Framer template bar. Shows only on our own hosts, so a restored copy on a customer's site renders nothing, and the export filter leaves it out of backups.
  *
@@ -39,7 +39,7 @@ if (!sqx_bd_on_our_host()) return;
 // Updates from GitHub Releases (ashfad0273/sqx-bricksdrop-bar): a release whose tag is higher than
 // this file's Version installs by itself. The release must carry sqx-bricksdrop-bar.zip (the
 // GitHub Action in this repo builds it when a v* tag is pushed).
-define('SQX_BD_VERSION', '1.0.0');
+define('SQX_BD_VERSION', '1.0.1');
 define('SQX_BD_REPO', 'ashfad0273/sqx-bricksdrop-bar');
 function sqx_bd_latest_release() {
 	$cached = get_site_transient('sqx_bd_release');
@@ -70,6 +70,12 @@ add_filter('update_plugins_github.com', function ($update, $data, $file) use ($s
 add_filter('auto_update_plugin', function ($auto, $item) use ($sqx_bd_basename) {
 	return (isset($item->plugin) && $item->plugin === $sqx_bd_basename) ? true : $auto;
 }, 10, 2);
+
+// "Settings" link on the Plugins page row
+add_filter('plugin_action_links_' . $sqx_bd_basename, function ($links) {
+	array_unshift($links, '<a href="' . esc_url(admin_url('options-general.php?page=sqx-bd')) . '">Settings</a>');
+	return $links;
+});
 
 // Settings page: Settings > Bricksdrop bar
 add_action('admin_init', function () {
